@@ -43,16 +43,17 @@ an email to Ben). Next is his content review, then Phase 3.
       motion respected. Tests 170 passing; checked in a real browser (desktop,
       phone width, reduced motion, drag, click-to-front, pause). Local only.
 - [x] Content moved out of C# into JSON files and SQL Server, and the backend split into three layers
-      (2026-11-17, ADR-0012 and ADR-0013), on branch `sql-content`, **NOT merged, pushed or deployed**:
+      (2026-11-17, ADR-0012 and ADR-0013), **merged to `main` and deployed 2026-11-17** (commit 477e765, deploy run
+      43949191152 green, live site verified byte for byte against the tested build):
       `content/*.json` (12 files, strict reading) is the source of truth; `Portfolio.Data` holds the SQL Server
       schema (EF Core 10, a `content` schema, foreign keys, check constraints, a filtered unique index),
       `Portfolio.Business` the models, document builder, mapper and service, `Portfolio.Api` the endpoint and
       build commands. `npm run generate` migrates, seeds and reads back through SQL Server. The document built
       through SQL Server equals the old hard-coded one; the generated site is identical to the deployed one.
       Tests 197 plus 17 real-SQL-Server tests. The workflow starts a throwaway SQL Server container (digest
-      pinned, loopback only, per-run masked password) and `deploy` runs only on `main`. **Not yet verified:** the
-      workflow's container path on GitHub (Docker is not running on the owner's machine); a manual run from the
-      branch tests it without deploying. Open: owner's yes to push the branch for that test, then to merge.
+      pinned, loopback only, per-run masked password) and `deploy` runs only on `main`. The container step was
+      verified twice before the deploy: locally with Docker against the exact pinned image, and on GitHub by a
+      manual run from the branch (run 43948794054: built and tested, deploy skipped by design).
 - [x] A .NET API feeding a Nuxt front end (2026-11-16, ADR-0011), **merged to `main` and deployed 2026-11-16**
       (commit 729140e, run green on GitHub, live site verified): the .NET app renamed `Portfolio.Api` and reduced to
       the content API; a Nuxt app in `web/` mirrors the Razor views as Vue components, with no Nuxt JavaScript in the

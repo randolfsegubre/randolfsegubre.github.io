@@ -42,9 +42,16 @@ content intact). Databases are throwaway with random names; none were left behin
 class. Found because the run hung; fixed by passing the folder as an argument, and `--blame-hang-timeout` is now in the
 skill. (3) A pipeline that cut the build command off early looked like a database failure; it was not.
 
-**Not verified:** the workflow's SQL Server container step has never run (Docker is not running locally; the SQL Server
-2025 image has no `sqlcmd`, so readiness waits for the server's own "ready" log line). A manual run of the workflow from
-the branch builds and tests but cannot deploy (`deploy` is limited to `main`). **Nothing from this change is pushed.**
+**The container step, verified before deploying:** the SQL Server 2025 image has no `sqlcmd`, so readiness waits for the
+server's own "ready" log line. It was run locally with Docker against the exact pinned image (ready in about 6 seconds;
+generate and all 214 tests passed through it; the container was removed), then on GitHub by a manual run from the branch
+(run 43948794054: built and tested, `deploy` skipped because it is limited to `main`).
+
+**Deployed the same day** at the owner's request: `main` fast-forwarded to 477e765, deploy run 43949191152 green. The live
+home page is byte for byte the build tested locally (ignoring the cache-busting hash), `site.js`, `theme.js` and
+`site.css` are identical, the 404 page is the real one, `200.html` and `_nuxt` are not published, and a real browser
+shows 45 spheres, 7 projects, 5 roles, the carousel, no theme button and an empty console. Not verified: real touch
+devices, Safari. Open: a note that GitHub's `ubuntu-latest` becomes Ubuntu 26 on 19 October 2026.
 
 ---
 
