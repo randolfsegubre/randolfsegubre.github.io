@@ -7,6 +7,31 @@ snapshot.
 
 ---
 
+## 2026-11-17 (later): the hero picture on an ultrawide monitor (3440 pixels)
+
+**Asked:** check the banner background on the owner's 3440 pixel monitor; then cap it at 1920 pixels, keep it responsive, and
+notice the animation.
+
+**Found at 3440 (live site, real browser):** the hero video is a 1280 by 720 file stretched to the 3425 pixel banner, so it
+was enlarged 2.7 times (soft) and cropped to its middle 37 percent: the request-through-the-stack diagram was gone and one
+giant blurry MongoDB box remained; the left third of the banner was empty gradient; and the margin tags sat about 1,000
+pixels from the text. At 1920 the same video is enlarged 1.5 times with 66 percent visible.
+
+**Fix (CSS only, ADR-0008 seventh amendment):** above 121rem (1936 pixels) the video, its floating logos and the margin tags
+stay in a centered stage 120rem (1920 pixels) wide, with the video's left and right edges faded into the hero gradient.
+`ResponsiveDesignTests` pins the rule. **A flaw caught by measuring:** the first version started at 120rem and also changed a
+plain 1920 monitor (hero about 1905 pixels once the scrollbar counts): it stretched the picture 15 pixels past the hero and
+faded its edges. It now starts at 121rem, and 1920 is exactly as before.
+
+**Verified in a real browser** at 3440, 2560, 1920, 1366 and 390 pixels: no sideways overflow anywhere; at 3440 and 2560 the
+stage is 1920 wide, centered, faded, video scale 1.5; at 1920, 1366 and 390 the picture is the hero's own width with no fade
+and nothing changed (the video stays hidden on phones, by design). **Animations, all running at 3440:** the video's clock
+advanced as fast as real time, the hero logos drift, the page code lanes scroll; reduced motion is untouched. 215 tests pass.
+Not verified: a real 3440 monitor, Safari. The page-wide code lanes and logos behind the other sections still span the full
+width on purpose: they are quiet texture.
+
+---
+
 ## 2026-11-17: content in JSON files and SQL Server, and a three-layer backend (branch `sql-content`)
 
 **Asked:** the data is all hard-coded, which is not best practice: put it in a file type made for data and in a Microsoft

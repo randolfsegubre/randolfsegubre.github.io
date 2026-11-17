@@ -61,6 +61,19 @@ public sealed partial class ResponsiveDesignTests(SiteFactory factory) : IClassF
     }
 
     [Fact]
+    public void On_ultrawide_screens_the_hero_picture_and_margin_tags_stay_in_a_centered_stage_with_soft_edges()
+    {
+        var css = Css();
+
+        // Above 121rem (a little over a 1920 pixel screen, so a 1080p monitor with a scrollbar is untouched) the hero's video,
+        // floating logos and margin tags are held to a centered stage 120rem wide, so a 3440 pixel monitor does not stretch a
+        // 1280 pixel video 2.7 times and crop it to a sliver. Below that the rule does not apply.
+        Assert.Matches(@"@media \(min-width: 121rem\)\s*\{\s*\.hero \.code-backdrop,\s*\.hero \.hero-tags \{\s*inset-inline: calc\(\(100% - 120rem\) / 2\);", css);
+        Assert.Matches(@"@media \(min-width: 121rem\)[^@]*\.hero \.code-backdrop \{[^}]*mask-image: linear-gradient\(to right, transparent, #000 12rem", css);
+        Assert.DoesNotMatch(@"@media \(min-width: 120rem\)[^@]*inset-inline: calc\(\(100% - 120rem\)", css);
+    }
+
+    [Fact]
     public void Phones_get_a_swipeable_single_row_navigation_with_touch_sized_links()
     {
         var phone = PhoneRules();

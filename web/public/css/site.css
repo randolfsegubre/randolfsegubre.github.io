@@ -1646,6 +1646,26 @@ a:hover {
     width: 3.6rem;
     height: 3.6rem;
   }
+
+}
+
+/* Wider than a 1920 pixel screen: the hero's picture is a 16 by 9 video, 1280 pixels wide. Stretched across a 3440
+   pixel monitor it was enlarged 2.7 times (soft) and cropped to its middle 37 percent, leaving one giant, blurry box
+   instead of the diagram. So the picture, the floating logos and the margin tags stay in a centered stage 120rem
+   wide (its size on a 1920 pixel screen, where it looks right), and the hero's own purple gradient fills the sides.
+   The rule starts at 121rem, not 120rem, so that a 1920 pixel monitor with a scrollbar (a hero about 1905 pixels
+   wide) is untouched. Below that the stage is simply the whole hero, so laptops, tablets and phones are unchanged. */
+@media (min-width: 121rem) {
+  .hero .code-backdrop,
+  .hero .hero-tags {
+    inset-inline: calc((100% - 120rem) / 2);
+  }
+
+  /* Soft edges: the capped picture melts into the gradient instead of ending in a hard line. */
+  .hero .code-backdrop {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12rem, #000 calc(100% - 12rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12rem, #000 calc(100% - 12rem), transparent);
+  }
 }
 
 .site-footer a {

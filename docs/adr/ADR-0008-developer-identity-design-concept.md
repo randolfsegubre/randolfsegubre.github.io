@@ -167,13 +167,24 @@ veil and a skills star map). They are recorded in
 [ADR-0010](ADR-0010-skills-star-map-and-page-transitions.md); the background,
 video and portrait described here are unchanged.
 
+**Seventh amendment, 2026-11-17 (ultrawide cap):** checked on the owner's 3440 pixel monitor, the hero video, a
+1280 by 720 file, was stretched to the full 3425 pixel banner: enlarged 2.7 times (soft) and cropped to its middle
+37 percent, so the request-through-the-stack diagram was lost and one giant, blurry box remained, while the margin tags
+sat about 1,000 pixels from the text. Above 121rem (1936 pixels) the video, its floating logos and the margin tags now
+stay in a centered stage 120rem (1920 pixels) wide, with the video's left and right edges faded into the hero's own
+gradient. The rule starts at 121rem rather than at the existing 120rem ultrawide breakpoint on purpose: a first version
+at 120rem also changed a plain 1920 pixel monitor, whose hero is about 1905 pixels wide once the scrollbar is counted,
+by stretching the picture past the hero and fading its edges, which was caught by measuring at exactly 1920. Below
+121rem the stage is the whole hero, so 1080p monitors, laptops, tablets and phones are unchanged. Chosen over rendering a second ultra-wide video (more file size, more upkeep). The page-wide code lanes and
+logos behind the other sections still span the full width: they are quiet texture, not a picture.
+
 ## Consequences
 
 - The design has a recognisable idea that is the owner's own: his stack as the
   visual language.
 - No third-party requests and no animation dependency to maintain.
 - The stats and the code card are generated from data, so wording changes stay
-  in `Content/ProfileData.cs`, and tests check them (percent signs are
+  in `content/profile.json`, and tests check them (percent signs are
   rejected, and the card must match the profile).
 - The hero has more moving parts than a plain layout. Accepted: the backdrop is
   decorative, hidden from assistive technology, and switched off under reduced
