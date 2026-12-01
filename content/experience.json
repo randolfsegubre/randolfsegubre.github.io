@@ -34,7 +34,7 @@
     "highlights": [
       "Remediated GitHub code-scanning findings and reviewed colleagues' code for the whole tenure, flagging redundant logic and proposing shared helpers instead of duplicated code.",
       "On the UnitedHealth Group claims system: improved query-based pagination performance and fixed data-consistency and duplicate-record problems across two core applications.",
-      "Took part in upgrading legacy ASP.NET Core 2.x systems to ASP.NET Core 6, one closely monitored dependency step at a time.",
+      "Led an incremental upgrade of the platform from ASP.NET Core 2.x to 6, sequencing the migration to manage dependency risk without disrupting production.",
       "Used GitHub Copilot from 2022, when the firm began encouraging its adoption to evaluate reliability and speed gains during its generative artificial intelligence rollout."
     ],
     "stack": [
@@ -49,10 +49,11 @@
     "id": "collabera-centene",
     "company": "Collabera",
     "client": "Centene (through Accenture)",
-    "title": "ASP.NET Developer",
+    "title": ".NET Developer",
     "period": "May 2020 to January 2022",
     "highlights": [
-      "Led the supplemental-file processing for the 834 healthcare enrolment standard (add, change, term, void, reinstatement) with minimal guidance and close quality assurance coordination, on a case-management platform spanning 19 health plans.",
+      "May to November 2020, before the Centene project: worked with a team on the React and Redux front end of Global Productivity Hub, an application that tracked employee attendance.",
+      "For Centene from November 2020: led the supplemental-file processing for the 834 healthcare enrolment standard (add, change, term, void, reinstatement) with minimal guidance and close quality assurance coordination, on a case-management platform spanning 19 health plans.",
       "Migrated more than 500,000 member records into a repository of over one million records, and built the legacy project framework from scratch for a newly acquired state health plan.",
       "Took part in upgrading the platform from .NET Framework 4.6 to 4.8, and maintained its legacy Windows Presentation Foundation desktop companion app.",
       "Diagnosed ServiceNow-escalated production issues for inbound 834 processing as data or code root cause, resolving them with peer-reviewed data-correction scripts or direct code fixes."
