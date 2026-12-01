@@ -110,6 +110,8 @@ an email to Ben). Next is his content review, then Phase 3.
 
 ## Next up (in order)
 
+- [x] 2026-12-01 experience wording and resume download matched to the corrected resume, and the critical
+      `cross-spawn` advisory fixed (7.1.2); approved by the owner for publishing (details in the devlog).
 - [x] Pushed `main`; the workflow succeeded and the live address loads
       (checked over HTTPS and in a real browser, 2026-09-25).
 - [ ] Owner reviews the wording in `src/Portfolio.Api/Content/`, including the new star-map captions (`SkillUniverseData.cs`).

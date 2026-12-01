@@ -7,6 +7,32 @@ snapshot.
 
 ---
 
+## 2026-12-01: experience wording matched to the corrected resume
+
+**Asked:** make the resume, the job-site profiles, this site and the GitHub profile say the same thing.
+
+**Changed:** `content/experience.json`: the Collabera entry now says the React and Redux work was on Global Productivity Hub
+(May to November 2020), before the Centene project, and that the Centene work started in November 2020 (the owner's
+correction of 2026-12-01); its title is now ".NET Developer" as on the resume; the Accenture upgrade line now says "Led an
+incremental upgrade" (confirmed accurate by the owner on 2026-10-12). `docs/CONTENT_SOURCES.md` has the sources. The resume
+download is the corrected 2026-12-01 file.
+
+**Dependency fix, same day:** `npm audit` reported a critical command injection advisory (GHSA-ghv9-86vm-4v8m, published
+2026-12-01) in `cross-spawn` 7.0.6, pulled in by Nuxt's developer tools. `npm audit fix` (no `--force`) moved only the lock
+file to 7.1.2, released 2026-11-29. The advisory lists 7.1.0 as the first fixed version.
+
+**Verified before publishing:** `dotnet build -warnaserror` clean; `npm ci`; `npm audit` reports nothing; `npm run generate`;
+215 tests pass; no vulnerable NuGet packages; no `ADR-0002` mention in `src`. Real browser at 1024 and 375 pixels: no sideways
+overflow, the new Collabera lines show, and the only console errors came from a test request of mine that the Content Security
+Policy correctly blocked. Not checked: the theme toggle (hidden since 2026-11-16) and light theme. `npm ci` still warns that
+`esbuild` has an install script not listed in `allowScripts`; it was not approved or changed. `npm audit signatures` did not
+finish (the registry answered "not found" for the attestation of `unimport` 7.0.2).
+
+**Publishing:** the owner said yes on 2026-12-01. Pushing `main` also publishes the two earlier local commits (the ultrawide
+hero fix and its record).
+
+---
+
 ## 2026-11-17 (later): the hero picture on an ultrawide monitor (3440 pixels)
 
 **Asked:** check the banner background on the owner's 3440 pixel monitor; then cap it at 1920 pixels, keep it responsive, and
